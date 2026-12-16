@@ -1,8 +1,6 @@
 name: Construir APK
 on:
   workflow_dispatch:
-  push:
-    branches: [main, master]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,6 +13,12 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      - name: Ordenar archivos
+        run: |
+          mkdir -p www/lib
+          [ -f index.html ] && mv index.html www/index.html || true
+          for f in jszip.min.js pptxgen.bundle.js xlsx.mini.min.js; do [ -f "$f" ] && mv "$f" www/lib/ || true; done
+          ls -R www
       - name: Instalar dependencias
         run: npm install
       - name: Crear proyecto Android
